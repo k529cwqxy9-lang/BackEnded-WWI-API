@@ -19,9 +19,9 @@ Roles assigned during planning at Craig's request. The owner is responsible for 
 | Apply confirmation and expected-date rules | Brian | DeliveryService and invoice edge cases | Implemented, local tests passed |
 | Add GET actions and HTTP validation | Craig | OrdersController, Swagger, 200/400/404 checks | Implemented, local checks passed |
 | Repair configuration and confirm WWI access | Brian with Craig | /dbtest and real database queries | Locally verified |
-| Review branching and pull-request process | Antoine with all three | Feature branches and peer review | Repository preparation in progress |
-| Complete workflow triggers and commands | Antoine | Checkout, setup, restore, build, format, test, publish | YAML prepared, hosted run pending |
-| Verify published artifact | Antoine | Downloadable wwi-api build artifact | Hosted run pending |
+| Review branching and pull-request process | Antoine with all three | Feature branch and PR #1 | PR open, actual team review pending |
+| Complete workflow triggers and commands | Antoine | Checkout, setup, restore, build, format, test, publish | PR build 46826231226 passed, integrated main/manual checks pending |
+| Verify published artifact | Antoine | Downloadable wwi-api build artifact | Artifact verified on the successful PR run |
 | Rehearse code and process explanations | All three | Each member explains their assigned files | Pending team rehearsal |
 | Complete formal instructor sprint review | All three | 30-minute review of API and successful pipeline | Pending actual meeting |
 | Discuss final project retrospective | All three | One or two actual points per question | Pending actual discussion |
@@ -36,3 +36,4 @@ Roles assigned during planning at Craig's request. The owner is responsible for 
 - Pipeline jobs run without SQL Server. Automated checks use isolated in-memory records. Live SQL checks cover the actual demo data separately.
 - The build publishes an artifact. Running against each member's local SQL Server is a separate action.
 - Craig confirmed that a regular team repository is acceptable for the final project.
+

@@ -2,7 +2,7 @@
 
 ## Local evidence
 
-On December 2, 2026, the supplied API restored and built locally with .NET SDK 9.0.308. The initial build passed. Nineteen automated checks passed in the first complete test run. They check the actual ASP.NET request pipeline, repository customer filtering on in-memory records, limited DTO fields and delivery rules for absent, confirmed and mixed invoices.
+On December 2, 2026, the API restored and built locally with .NET SDK 9.0.308. The final Release build had zero errors and zero warnings. The formatting verification passed, all 19 automated checks passed, and publish succeeded. The checks exercise the ASP.NET request pipeline, repository customer filtering on in-memory records, limited DTO fields and delivery rules for absent, confirmed and mixed invoices.
 
 Read-only SQL queries and the running API confirmed the following sample records in localhost WideWorldImporters. No database updates or migrations were used.
 
@@ -17,10 +17,17 @@ Read-only SQL queries and the running API confirmed the following sample records
 | Search 999999 | Missing order | HTTP 404, same message |
 | Negative or nonnumeric input | Input validation | HTTP 400 |
 
-An initial missing-query check identified a binding issue. BindRequired was added, and the automated request test now passes with HTTP 400. The live process must use the rebuilt version to exercise that fix.
+An initial missing-query check identified a binding issue. BindRequired was added. Both the automated request test and the rebuilt live API now return HTTP 400. The final live verification passed 22 HTTP checks, including Swagger UI, the OpenAPI document, successful lookups, all three lookup types refusing other-account and missing orders, and invalid input cases.
+
+## GitHub Actions evidence
+
+[Pull-request build 46826231226](https://github.com/k529cwqxy9-lang/BackEnded-WWI-API/actions/runs/46826231226) completed successfully on December 2, 2026. Job 143271874783 passed checkout, SDK setup, restore, build, formatting, tests, publish and artifact upload. The wwi-api artifact was present and contained about 7.16 MB of published files.
+
+[Pull request 1](https://github.com/k529cwqxy9-lang/BackEnded-WWI-API/pull/1) records the implementation diff and integration review. The original starter contains an incomplete workflow, so its baseline main runs failed before this change. The completed workflow passed for the implementation pull request.
 
 ## Boundaries
 
 The automated suite does not require SQL Server and does not replace the real database checks. The account is a configured demonstration account, not a completed sign-in system. Multiple-invoice scenarios use test records, because the two live sample orders do not demonstrate every case.
 
-Hosted pipeline status, final format/build/publish results and team review links will be added after verification. The final instructor review and team retrospective remain future activities until the team records them.
+The successful run verifies the pull-request trigger. The YAML also includes main pushes and workflow_dispatch. Verify the integrated main run after merging and demonstrate the manual trigger before the instructor review. The final instructor review and team retrospective remain future activities until the team records them.
+
