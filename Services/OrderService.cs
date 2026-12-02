@@ -1,19 +1,51 @@
+using WWI.WebAPI.Data.DTOs;
 using WWI.WebAPI.Repositories.Interfaces;
 using WWI.WebAPI.Services.Interfaces;
 
-namespace WWI.WebAPI.Services
+namespace WWI.WebAPI.Services;
+
+public class OrderService : IOrderService
 {
-    public class OrderService : IOrderService
+    private readonly IOrderRepository _orderRepository;
+
+    public OrderService(IOrderRepository orderRepository)
     {
-        private readonly IOrderRepository _orderRepo;
-        private readonly IStockItemRepository _stockItemRepo;
-        private readonly ILogger<OrderService> _logger;
+        _orderRepository = orderRepository;
+    }
 
-        public OrderService(IOrderRepository repo, ILogger<OrderService> logger)
+    public async Task<OrderSummaryDTO?> FindOrderAsync(int customerId, int orderId, CancellationToken cancellationToken = default)
+    {
+        var order = await _orderRepository.FindOrderAsync(customerId, orderId, cancellationToken);
+        if (order == null)
         {
-            _orderRepo = repo;
-            _logger = logger;
-
+            return null;
         }
+
+        return new OrderSummaryDTO
+        {
+            OrderId = order.OrderId,
+            OrderDate = order.OrderDate
+        };
+    }
+
+    public async Task<OrderDetailsDTO?> GetOrderDetailsAsync(int customerId, int orderId, CancellationToken cancellationToken = default)
+    {
+        var order = await _orderRepository.GetOrderDetailsAsync(customerId, orderId, cancellationToken);
+        if (order == null)
+        {
+            return null;
+        }
+
+        return new OrderDetailsDTO
+        {
+            OrderId = order.OrderId,
+            OrderDate = order.OrderDate,
+            OrderLines = order.OrderLines.OrderBy(line => line.OrderLineId)
+                .Select(line => new OrderLineDTO
+                {
+                    Description = line.Description,
+                    Quantity = line.Quantity
+                }).ToList()
+        };
     }
 }

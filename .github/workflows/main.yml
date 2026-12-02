@@ -1,26 +1,46 @@
-name: CI Build - WWI-API
+name: WWI API build
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
-    #Operations TO-DO: Add manual trigger
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-  #Operations TO-DO: Replace or update steps to successfully trigger the workflow
+    timeout-minutes: 15
     steps:
-    - name: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
 
-    - name: Setup .NET
+      - name: Restore dependencies
+        run: dotnet restore WWI.WebAPI.sln
 
+      - name: Build solution
+        run: dotnet build WWI.WebAPI.sln --configuration Release --no-restore
 
-    - name: Restore dependencies
+      - name: Check code formatting
+        run: dotnet format WWI.WebAPI.sln --verify-no-changes --no-restore
 
+      - name: Run tests
+        run: dotnet test WWI.WebAPI.sln --configuration Release --no-build --no-restore
 
-    - name: Build solution
+      - name: Publish API
+        run: dotnet publish WWI.WebAPI.csproj --configuration Release --no-build --no-restore --output artifacts/api
 
-
-    - name: Check code formatting
+      - name: Upload API artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wwi-api
+          path: artifacts/api
+          if-no-files-found: error
