@@ -40,12 +40,14 @@ The full stories and criteria are in [User Stories](docs/User%20Stories.md). The
 
 - `main` contains integrated work.
 - `feature/order-search-delivery` contains API and verification changes.
-- `ops/build-pipeline` contains the workflow and project documentation.
+- Use `ops/build-pipeline` for future pipeline-only changes; the initial workflow is included in `feature/order-search-delivery`.
 - Later fixes use `fix/short-description`.
 
 Create a branch from the latest main, commit a focused change and open a pull request into main. Have a teammate inspect the diff and build results, address the comments, then merge. Visual Studio's Git Changes and Pull Requests tools can perform this process. Each person uses their own account and records their actual contribution. Never commit database passwords, local build output or the database backup.
 
 ## Run locally
+
+While [PR #1](https://github.com/k529cwqxy9-lang/BackEnded-WWI-API/pull/1) is open, select `feature/order-search-delivery` in GitHub before downloading the source. Main still contains the starter until the pull request is merged.
 
 Use .NET SDK 9 and SQL Server with WideWorldImporters. The default connection in appsettings.json uses localhost and Windows authentication. Update that server setting if your local instance differs. The included DemoCustomerId is 11.
 
@@ -66,6 +68,8 @@ Open `http://localhost:5160/swagger`. Run `/dbtest` first. The API only reads da
 | GET /api/orders/73594 | 404, No matching order found. |
 | GET /api/orders/999999 | Same generic 404 response |
 | GET /api/orders?orderId=-1 | 400 validation response |
+
+The same read-only examples are in [WWI.WebAPI.http](WWI.WebAPI.http). Start the API, then open the file in Visual Studio or VS Code with an HTTP request extension and send each request separately. Check the status code as well as the response body: the final four requests deliberately return 404 or 400. These sample order results assume the supplied WWI database and DemoCustomerId 11.
 
 Swagger shows the response DTOs and status codes. JSON dates use ISO format. These examples are historical WWI sample records.
 

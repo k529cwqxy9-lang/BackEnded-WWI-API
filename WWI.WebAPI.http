@@ -1,6 +1,37 @@
 @WWI.WebAPI_HostAddress = http://localhost:5160
 
-GET {{WWI.WebAPI_HostAddress}}/weatherforecast/
+### check database connection
+GET {{WWI.WebAPI_HostAddress}}/dbtest
 Accept: application/json
 
-###
+### find an order
+GET {{WWI.WebAPI_HostAddress}}/api/orders?orderId=71370
+Accept: application/json
+
+### view order items
+GET {{WWI.WebAPI_HostAddress}}/api/orders/71370
+Accept: application/json
+
+### confirmed delivery
+GET {{WWI.WebAPI_HostAddress}}/api/orders/71370/delivery
+Accept: application/json
+
+### unconfirmed delivery
+GET {{WWI.WebAPI_HostAddress}}/api/orders/73595/delivery
+Accept: application/json
+
+### other account returns 404
+GET {{WWI.WebAPI_HostAddress}}/api/orders/73594
+Accept: application/json
+
+### missing order returns the same 404
+GET {{WWI.WebAPI_HostAddress}}/api/orders/999999
+Accept: application/json
+
+### invalid order number returns 400
+GET {{WWI.WebAPI_HostAddress}}/api/orders?orderId=-1
+Accept: application/json
+
+### missing order number returns 400
+GET {{WWI.WebAPI_HostAddress}}/api/orders
+Accept: application/json
