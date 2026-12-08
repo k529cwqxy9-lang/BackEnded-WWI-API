@@ -35,3 +35,15 @@ Accept: application/json
 ### missing order number returns 400
 GET {{WWI.WebAPI_HostAddress}}/api/orders
 Accept: application/json
+
+### zero order number returns 400
+GET {{WWI.WebAPI_HostAddress}}/api/orders?orderId=0
+Accept: application/json
+
+### letters instead of a number return 400
+GET {{WWI.WebAPI_HostAddress}}/api/orders?orderId=abc
+Accept: application/json
+
+### empty order number returns 400
+GET {{WWI.WebAPI_HostAddress}}/api/orders?orderId=
+Accept: application/json

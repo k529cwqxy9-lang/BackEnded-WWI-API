@@ -68,8 +68,12 @@ Open `http://localhost:5160/swagger`. Run `/dbtest` first. The API only reads da
 | GET /api/orders/73594 | 404, No matching order found. |
 | GET /api/orders/999999 | Same generic 404 response |
 | GET /api/orders?orderId=-1 | 400 validation response |
+| GET /api/orders?orderId=0 | 400, order numbers must be positive |
+| GET /api/orders?orderId=abc | 400, a number is required |
+| GET /api/orders?orderId= | 400, an empty value is invalid |
+| GET /api/orders | 400, the orderId parameter is required |
 
-The same read-only examples are in [WWI.WebAPI.http](WWI.WebAPI.http). Start the API, then open the file in Visual Studio or VS Code with an HTTP request extension and send each request separately. Check the status code as well as the response body: the final four requests deliberately return 404 or 400. These sample order results assume the supplied WWI database and DemoCustomerId 11.
+The same read-only examples are in [WWI.WebAPI.http](WWI.WebAPI.http). Start the API, then open the file in Visual Studio or VS Code with an HTTP request extension and send each request separately. Check the status code as well as the response body: the missing, other-account and invalid-input examples deliberately return 404 or 400. These sample order results assume the supplied WWI database and DemoCustomerId 11.
 
 Swagger shows the response DTOs and status codes. JSON dates use ISO format. These examples are historical WWI sample records.
 
