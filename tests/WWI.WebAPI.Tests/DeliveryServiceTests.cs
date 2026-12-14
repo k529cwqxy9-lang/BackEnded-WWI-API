@@ -51,6 +51,32 @@ public class DeliveryServiceTests
 
         Assert.Null(await service.GetOrderDeliveryAsync(11, 999999));
     }
+
+    [Fact]
+    public async Task SingleConfirmedInvoiceMarksOrderAsDelivered()
+    {
+        var order = new Order
+        {
+            OrderId = 71370,
+            CustomerId = 11,
+            ExpectedDeliveryDate = new DateOnly(2016, 4, 29)
+        };
+
+        order.Invoices.Add(new Invoice
+        {
+            ConfirmedDeliveryTime = new DateTime(2016, 4, 29, 14, 55, 0)
+        });
+
+        var service = new DeliveryService(new StubOrderRepository(order));
+
+        var result = await service.GetOrderDeliveryAsync(11, 71370);
+
+        Assert.NotNull(result);
+        Assert.Equal(71370, result.OrderId);
+        Assert.Equal("Delivered", result.Status);
+        Assert.Equal(new DateOnly(2016, 4, 29), result.ConfirmedDeliveryDate);
+        Assert.Null(result.ExpectedDeliveryDate);
+    }
 }
 
 internal class StubOrderRepository : IOrderRepository
