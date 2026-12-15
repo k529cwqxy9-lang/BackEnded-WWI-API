@@ -1,7 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Reflection;
-using System.Text;
+using Microsoft.OpenApi.Models;
 using WWI.WebAPI.Data;
 using WWI.WebAPI.Repositories;
 using WWI.WebAPI.Repositories.Interfaces;
@@ -10,13 +8,19 @@ using WWI.WebAPI.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options => options.SwaggerDoc("v1", new OpenApiInfo
+{
+    Title = "BackEnded WWI API",
+    Version = "v1",
+    Description = "Order search and delivery confirmation for the configured demonstration customer."
+}));
+builder.Services.AddProblemDetails();
 
-builder.Services.AddDbContext<WideWorldContext>(options => options.UseSqlServer("WWIConString"));
+var connectionString = builder.Configuration.GetConnectionString("WWIConString")
+    ?? throw new InvalidOperationException("The WWI connection string is missing.");
+builder.Services.AddDbContext<WideWorldContext>(options => options.UseSqlServer(connectionString));
 
-//register dependency injection
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
@@ -30,43 +34,29 @@ builder.Services.AddScoped<IDeliveryService, DeliveryService>();
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IStockItemService, StockItemService>();
 builder.Services.AddScoped<ISupplierService, SupplierService>();
-
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 var app = builder.Build();
-
+app.UseExceptionHandler();
 app.UseSwagger();
 app.UseSwaggerUI();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
-
 app.MapControllers();
 
-app.MapGet("/dbtest", async (WideWorldContext db) =>
+app.MapGet("/dbtest", async (WideWorldContext db, ILogger<Program> logger) =>
 {
     try
     {
-        //simple healthcheck to test the database connection
         await db.Database.ExecuteSqlRawAsync("SELECT 1;");
         return Results.Ok(new { Database = "Connected" });
     }
-    catch (Exception ex)
-    { 
-        return Results.Problem("Database connection failed: " + ex.Message);
+    catch (Exception exception)
+    {
+        logger.LogError(exception, "The database connection check failed.");
+        return Results.Problem("Database connection failed.", statusCode: StatusCodes.Status503ServiceUnavailable);
     }
 });
 
 app.Run();
 
+public partial class Program { }

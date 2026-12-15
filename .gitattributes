@@ -3,6 +3,17 @@
 ###############################################################################
 * text=auto
 
+# keep source files consistent with editorconfig
+*.cs text eol=lf
+*.csproj text eol=lf
+*.sln text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.http text eol=lf
+.editorconfig text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

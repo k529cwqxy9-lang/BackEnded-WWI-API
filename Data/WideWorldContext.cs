@@ -85,7 +85,12 @@ public partial class WideWorldContext : DbContext
     public virtual DbSet<VehicleTemperature1> VehicleTemperatures1 { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Name=ConnectionStrings:WWIConString");
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer("Name=ConnectionStrings:WWIConString");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -165,7 +170,7 @@ public partial class WideWorldContext : DbContext
 
             entity
                 .ToTable("ColdRoomTemperatures", "Warehouse")
-                .IsMemoryOptimized()
+                .ToTable(table => table.IsMemoryOptimized())
                 .ToTable(tb => tb.IsTemporal(ttb =>
                     {
                         ttb.UseHistoryTable("ColdRoomTemperatures_Archive", "Warehouse");
@@ -1529,7 +1534,7 @@ public partial class WideWorldContext : DbContext
 
             entity
                 .ToTable("VehicleTemperatures", "Warehouse")
-                .IsMemoryOptimized();
+                .ToTable(table => table.IsMemoryOptimized());
 
             entity.Property(e => e.VehicleTemperatureId).HasColumnName("VehicleTemperatureID");
             entity.Property(e => e.FullSensorData)
