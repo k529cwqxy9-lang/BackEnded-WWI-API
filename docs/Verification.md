@@ -31,3 +31,27 @@ The automated suite does not require SQL Server and does not replace the real da
 
 The successful run verifies the pull-request trigger. The YAML also includes main pushes and workflow_dispatch. Verify the integrated main run after merging and demonstrate the manual trigger before the instructor review. The final instructor review and team retrospective remain future activities until the team records them.
 
+
+## Independent Verification - Brian DeJesus
+
+On December 14, 2026, I verified the application on my local development environment.
+
+- Dependency restore completed successfully.
+- Release build completed successfully.
+- Code formatting verification passed.
+- All 19 automated tests passed.
+- API publish completed successfully.
+- Swagger and the WideWorldImporters database connection worked.
+
+| Test | HTTP Status | Result |
+| --- | --- | --- |
+| Database connection | 200 | Passed |
+| Find order 71370 | 200 | Passed |
+| Order details 71370 | 200 | Passed |
+| Confirmed delivery 71370 | 200 | Passed |
+| Unconfirmed delivery 73595 | 200 | Passed |
+| Other-account order 73594 | 404 | Passed |
+| Nonexistent order 999999 | 404 | Passed |
+| Invalid order number -1 | 400 | Passed |
+
+All eight live API tests returned the expected results. Server-side input validation was verified using curl. No API code changes were required.
