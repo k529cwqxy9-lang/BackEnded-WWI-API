@@ -1,25 +1,39 @@
 # Final project retrospective record
 
-Complete this after the final project's instructor review and the team's 15–30 minute retrospective. The previous Lab 2 retrospective is prior-sprint evidence and does not complete this activity.
+**Team:** BackEnded
+**Team members:** Brian DeJesus, Craig Mejorada, Antoine Mekonnen
+**Meeting date:** Pending confirmation
 
-Meeting date and participants are pending the actual discussion.
+This draft is prepared for team discussion after the final instructor review.
 
 ## What went well
 
-Record one or two points agreed by the team.
+- Both selected user stories, Find a Past Order and Check Delivery Status, were successfully implemented and integrated into main.
+- Independent verification, pull requests and automated testing helped ensure application quality. All 25 automated tests, eight final live API checks and GitHub Actions pipeline checks passed.
 
 ## What did not go as planned
 
-Record one or two points agreed by the team.
+- Initial repository coordination caused confusion because separate repositories were created before establishing a shared repository.
+- Git line-ending inconsistencies temporarily complicated branch switching and synchronization. These were resolved without affecting application functionality.
 
 ## What we learned for future work
 
-Record one or two points agreed by the team.
+- Establishing a shared repository, branching convention and clear task assignments before development can prevent unnecessary work.
+- Independent testing and peer reviews help ensure that individual contributions work together successfully.
 
 ## Actions adopted
 
-Record the agreed improvement, its owner and when the team will use it.
+The following improvements are proposed for team confirmation.
+
+| Improvement | Owner | When |
+|---|---|---|
+| Confirm the shared repository and branching convention. | All team members | Beginning of future projects |
+| Perform independent testing and peer reviews. | All team members | Before merging pull requests |
 
 ## Instructor review
 
-Record the review date, attendees, actual feedback and agreed follow-up. This record is awaiting the real final-project review.
+Scheduled date: December 16, 2026.
+
+Attendees, instructor feedback and agreed follow-up will be recorded after the final walkthrough.
+
+Retrospective status: Prepared for team review and confirmation.
